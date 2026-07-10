@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes">
+<title>ZymeGo • Masuk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --font:'Plus Jakarta Sans', system-ui, sans-serif;
+    --bg:#f2f7ec;
+    --card:#ffffff;
+    --border:#e7edda;
+    --border-focus:#5b8c2a;
+    --text:#182b0a;
+    --text-secondary:#5c6d4c;
+    --muted:#8a9a79;
+    --accent:#4c8a1f;
+    --accent-dark:#1f4a0c;
+    --accent-light:#e9f4dc;
+    --accent-glow: rgba(76,138,31,0.22);
+    --gold:#f0a83b;
+    --red:#e5493f;
+    --shadow: 0 25px 45px -18px rgba(24,43,10,0.22);
+    --radius-lg: 1.8rem;
+    --radius-md: 1.1rem;
+  }
+  [data-theme="dark"]{
+    --bg:#0c1307;
+    --card:#182410;
+    --border:#2c3a20;
+    --border-focus:#7cc23f;
+    --text:#eaf0e0;
+    --text-secondary:#a9bd93;
+    --muted:#728161;
+    --accent:#7cc23f;
+    --accent-dark:#a3d465;
+    --accent-light:#1f3312;
+    --accent-glow: rgba(124,194,63,0.3);
+  }
+  body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:1.6rem;
+    position:relative;
+    overflow-x:hidden;
+    transition:background .35s, color .35s;
+  }
+
+  .bg-blob{ position:fixed; border-radius:50%; filter:blur(80px); opacity:0.5; z-index:0; pointer-events:none; }
+  .blob-1{ width:60vw; height:60vw; max-width:560px; max-height:560px; background:#d6e9c0; top:-18%; right:-14%; animation:floatBlob 20s infinite alternate; }
+  .blob-2{ width:50vw; height:50vw; max-width:460px; max-height:460px; background:#c0dfa3; bottom:-20%; left:-12%; animation:floatBlob 24s infinite alternate-reverse; }
+  [data-theme="dark"] .blob-1{ background:#193a0d; } [data-theme="dark"] .blob-2{ background:#122b09; }
+  @keyframes floatBlob{ 0%{transform:translate(0,0) scale(1);} 50%{transform:translate(4%,5%) scale(1.05);} 100%{transform:translate(-3%,-4%) scale(0.96);} }
+
+  .theme-toggle{
+    position:fixed; top:1.4rem; right:1.4rem; width:44px; height:44px; border-radius:50%;
+    background:var(--card); border:1px solid var(--border); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; z-index:50; color:var(--text); font-size:1.05rem; box-shadow:0 8px 16px rgba(0,0,0,0.08); transition:.2s;
+  }
+  .theme-toggle:active{ transform:scale(0.9); }
+
+  .auth-wrap{ width:100%; max-width:420px; z-index:10; display:flex; flex-direction:column; gap:1.7rem; }
+
+  .brand{ text-align:center; }
+  .brand-icon{ width:74px; height:74px; margin:0 auto 0.7rem; display:block; }
+  .brand-icon .ring{ transform-origin:37px 37px; animation:spinSlow 16s linear infinite; }
+  @keyframes spinSlow{ to{ transform:rotate(360deg); } }
+  .brand h1{ font-size:2.1rem; font-weight:800; letter-spacing:-0.5px; color:var(--accent-dark); position:relative; display:inline-block; }
+  .brand h1 em{ font-style:normal; color:var(--accent); position:relative; }
+  .brand h1 em::after{
+    content:''; position:absolute; top:-10px; right:-2px; width:12px; height:12px;
+    background:var(--accent); border-radius:0 70% 0 70%; transform:rotate(45deg);
+  }
+  .brand .tagline{ color:var(--text-secondary); font-weight:600; font-size:0.88rem; margin-top:0.35rem; }
+
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:1.8rem 1.6rem; box-shadow:var(--shadow);
+  }
+
+  .tab-header{ display:flex; border-bottom:1.5px solid var(--border); margin-bottom:1.6rem; }
+  .tab{ flex:1; text-align:center; padding:0 0 0.85rem; font-weight:700; cursor:pointer; color:var(--muted); font-size:1rem; position:relative; transition:.2s; }
+  .tab.active{ color:var(--accent); font-weight:800; }
+  .tab.active::after{ content:''; position:absolute; left:0; right:0; bottom:-1.5px; height:3px; border-radius:3px; background:var(--accent); }
+
+  .form-group{ margin-bottom:1.1rem; }
+  .form-label{ font-size:0.78rem; font-weight:700; color:var(--text); margin-bottom:0.45rem; display:block; }
+  .input-wrap{ position:relative; display:flex; align-items:center; }
+  .input-wrap i.left{ position:absolute; left:1rem; color:var(--muted); font-size:0.92rem; }
+  .input-wrap input{
+    width:100%; padding:0.85rem 1rem 0.85rem 2.6rem; background:var(--bg); border:1.5px solid var(--border);
+    border-radius:14px; font-size:0.88rem; font-weight:500; color:var(--text); outline:none; transition:.2s;
+  }
+  .input-wrap input::placeholder{ color:var(--muted); }
+  .input-wrap input:focus{ border-color:var(--border-focus); box-shadow:0 0 0 4px var(--accent-glow); }
+  .toggle-password{ position:absolute; right:0.9rem; background:none; border:none; color:var(--muted); cursor:pointer; font-size:0.9rem; }
+
+  .row-options{ display:flex; justify-content:flex-end; margin:0.1rem 0 1.3rem; font-size:0.82rem; }
+  .link{ color:var(--accent); font-weight:700; text-decoration:none; cursor:pointer; }
+
+  .btn{
+    width:100%; border:none; border-radius:16px; padding:0.95rem; font-weight:800; font-size:0.92rem;
+    display:flex; align-items:center; justify-content:center; gap:0.55rem; cursor:pointer; transition:.2s; position:relative; overflow:hidden;
+  }
+  .btn-primary{ background:var(--accent); color:#fff; box-shadow:0 14px 24px -12px var(--accent-glow); }
+  .btn-primary:active{ transform:scale(0.97); }
+  .btn .spin{ width:18px; height:18px; border:2.5px solid rgba(255,255,255,0.4); border-top-color:#fff; border-radius:50%; display:none; animation:spin .7s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .btn.loading .spin{ display:inline-block; }
+  .btn.loading .btn-label{ opacity:0.7; }
+
+  .divider{ display:flex; align-items:center; margin:1.5rem 0 1.2rem; color:var(--muted); font-size:0.72rem; font-weight:700; }
+  .divider::before, .divider::after{ content:''; flex:1; height:1px; background:var(--border); }
+  .divider span{ margin:0 0.9rem; }
+
+  .role-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; }
+  .role-card{ background:var(--accent-light); border:1.5px solid var(--border); border-radius:16px; padding:0.95rem 0.9rem; cursor:pointer; transition:.2s; }
+  .role-card:active{ transform:scale(0.96); }
+  .role-card:hover{ border-color:var(--accent); }
+  .role-icon{ width:36px; height:36px; border-radius:11px; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-size:0.95rem; margin-bottom:0.6rem; }
+  .role-card h4{ font-size:0.76rem; font-weight:800; letter-spacing:0.3px; }
+  .role-card p{ font-size:0.68rem; color:var(--muted); margin-top:0.25rem; line-height:1.35; }
+
+  .footer-text{ text-align:center; font-size:0.85rem; color:var(--text-secondary); }
+  .footer-text .link{ margin-left:0.2rem; }
+
+  .field-error{ font-size:0.75rem; color:var(--red); font-weight:600; min-height:1rem; margin:-0.5rem 0 0.8rem; }
+
+  .toast-container{ position:fixed; top:1.1rem; left:50%; transform:translateX(-50%); z-index:400; display:flex; flex-direction:column; gap:0.5rem; width:100%; max-width:400px; padding:0 1.1rem; pointer-events:none; }
+  .toast{ background:var(--text); color:var(--bg); padding:0.8rem 1rem; border-radius:14px; font-size:0.82rem; font-weight:700; box-shadow:0 10px 25px rgba(0,0,0,0.25); opacity:0; transform:translateY(-16px); transition:.3s; display:flex; align-items:center; gap:0.6rem; }
+  .toast.show{ opacity:1; transform:translateY(0); }
+  .toast i{ color:var(--accent); }
+
+  @keyframes fadeSlideUp{ from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+  .auth-wrap{ animation:fadeSlideUp .6s ease; }
+</style>
+</head>
+<body>
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+
+  <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+
+  <div class="auth-wrap">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <g class="ring">
+          <circle cx="20" cy="20" r="18.5" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.55"/>
+        </g>
+        <circle cx="20" cy="20" r="15.5" fill="var(--accent-light)"/>
+        <path d="M20 9c6 4.5 10 9.5 10 14.5a10 10 0 0 1-20 0c0-5 4-10 10-14.5z" fill="var(--accent)"/>
+        <path d="M14.5 25.5c2 2.8 4.7 4.2 5.5 4.2M20 26.8c1.5-1.4 3.8-2 5.5-4.2" stroke="var(--card)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="20" cy="18.5" r="1.6" fill="var(--card)"/>
+      </svg>
+      <h1>ZymeG<em>o</em></h1>
+      <p class="tagline">Limbah organik, manfaat berkelanjutan</p>
+    </div>
+
+    <div class="card">
+      <div class="tab-header">
+        <div class="tab active" data-tab="login">Masuk</div>
+        <div class="tab" data-tab="register">Daftar Akun</div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label">Email / Nomor HP</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-user left"></i>
+            <input type="text" id="loginEmail" placeholder="Masukkan email atau nomor HP" autocomplete="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock left"></i>
+            <input type="password" id="loginPassword" placeholder="Masukkan password" autocomplete="current-password">
+            <button type="button" class="toggle-password" data-target="loginPassword"><i class="fa-regular fa-eye-slash"></i></button>
+          </div>
+        </div>
+        <p class="field-error" id="loginError"></p>
+        <div class="row-options">
+          <span class="link" id="forgotPassword">Lupa Password?</span>
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn">
+          <span class="btn-label">Masuk</span>
+          <span class="spin"></span>
+        </button>
+      </form>
+
+      <form id="registerForm" style="display:none;" novalidate>
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-user left"></i>
+            <input type="text" id="regName" placeholder="Masukkan nama lengkap">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email / Nomor HP</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-envelope left"></i>
+            <input type="text" id="regEmail" placeholder="Masukkan email atau nomor HP">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock left"></i>
+            <input type="password" id="regPassword" placeholder="Minimal 8 karakter">
+            <button type="button" class="toggle-password" data-target="regPassword"><i class="fa-regular fa-eye-slash"></i></button>
+          </div>
+        </div>
+        <p class="field-error" id="registerError"></p>
+        <button type="submit" class="btn btn-primary" id="registerBtn">
+          <span class="btn-label">Daftar Sekarang</span>
+          <span class="spin"></span>
+        </button>
+      </form>
+
+      <div class="divider"><span>atau masuk sebagai</span></div>
+
+      <div class="role-grid">
+        <div class="role-card" id="roleUser">
+          <div class="role-icon"><i class="fa-solid fa-user-group"></i></div>
+          <h4>PENGGUNA</h4>
+          <p>Setor limbah & dapatkan poin</p>
+        </div>
+        <div class="role-card" id="roleAdmin">
+          <div class="role-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h4>ADMIN</h4>
+          <p>Kelola sistem & data</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-text">Belum punya akun? <span class="link" id="switchToRegister">Daftar sekarang</span></div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+<script>
+(function(){
+  const html = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  themeToggle.addEventListener('click', ()=>{
+    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    themeIcon.className = next === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+  });
+
+  function toast(msg, icon='fa-circle-check'){
+    const c = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
+    c.appendChild(el);
+    requestAnimationFrame(()=> el.classList.add('show'));
+    setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=> el.remove(), 300); }, 2400);
+  }
+
+  const tabs = document.querySelectorAll('.tab');
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  function setTab(t){
+    tabs.forEach(tb => tb.classList.remove('active'));
+    if(t === 'login'){
+      tabs[0].classList.add('active');
+      loginForm.style.display = 'block';
+      registerForm.style.display = 'none';
+    } else {
+      tabs[1].classList.add('active');
+      loginForm.style.display = 'none';
+      registerForm.style.display = 'block';
+    }
+  }
+  tabs.forEach(tb => tb.addEventListener('click', ()=> setTab(tb.dataset.tab)));
+  document.getElementById('switchToRegister').addEventListener('click', ()=> setTab('register'));
+
+  document.querySelectorAll('.toggle-password').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const input = document.getElementById(btn.dataset.target);
+      const icon = btn.querySelector('i');
+      if(input.type === 'password'){ input.type = 'text'; icon.classList.replace('fa-eye-slash','fa-eye'); }
+      else { input.type = 'password'; icon.classList.replace('fa-eye','fa-eye-slash'); }
+    });
+  });
+
+  function goToApp(){
+    window.location.href = 'index.html';
+  }
+
+  const loginBtn = document.getElementById('loginBtn');
+  const loginError = document.getElementById('loginError');
+  loginForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const pw = document.getElementById('loginPassword').value;
+    if(!email || !pw){ loginError.textContent = 'Email/Nomor HP dan password wajib diisi.'; return; }
+    loginError.textContent = '';
+    loginBtn.classList.add('loading');
+    loginBtn.querySelector('.btn-label').textContent = 'Memproses...';
+    setTimeout(()=>{
+      toast('Login berhasil! Mengalihkan...', 'fa-circle-check');
+      setTimeout(goToApp, 700);
+    }, 1000);
+  });
+
+  const registerBtn = document.getElementById('registerBtn');
+  const registerError = document.getElementById('registerError');
+  registerForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const pw = document.getElementById('regPassword').value;
+    if(!name || !email || !pw){ registerError.textContent = 'Semua kolom wajib diisi.'; return; }
+    if(pw.length < 8){ registerError.textContent = 'Password minimal 8 karakter.'; return; }
+    registerError.textContent = '';
+    registerBtn.classList.add('loading');
+    registerBtn.querySelector('.btn-label').textContent = 'Memproses...';
+    setTimeout(()=>{
+      toast('Pendaftaran berhasil! Mengalihkan...', 'fa-circle-check');
+      setTimeout(goToApp, 700);
+    }, 1000);
+  });
+
+  document.getElementById('roleUser').addEventListener('click', ()=>{
+    toast('Masuk sebagai Pengguna...', 'fa-user-group');
+    setTimeout(goToApp, 600);
+  });
+  document.getElementById('roleAdmin').addEventListener('click', ()=>{
+    toast('Masuk sebagai Admin...', 'fa-shield-halved');
+    setTimeout(goToApp, 600);
+  });
+  document.getElementById('forgotPassword').addEventListener('click', ()=>{
+    toast('Tautan reset password telah dikirim (simulasi).', 'fa-envelope');
+  });
+})();
+</script>
+</body>
+</html>
